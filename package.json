@@ -37,7 +37,7 @@
   "devDependencies": {
     "codo": "2.1.0",
     "coffeescript": "2.7.1",
-    "http-server": "~0.6.1",
+    "http-server": "~14.1.1",
     "jasmine": "7.0.0",
     "jasmine-core": "2.4.1",
     "shelljs": "^0.2.6",
