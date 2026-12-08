@@ -1,0 +1,9 @@
+{
+  "spec_dir": "spec",
+  "spec_files": ["*.spec.coffee"],
+  "helpers": ["support/coffeescript.js"],
+  "jsLoader": "require",
+  "env": {
+    "random": false
+  }
+}

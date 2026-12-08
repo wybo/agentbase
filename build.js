@@ -5,21 +5,22 @@
 // Builds the library. Replaces the old Gulp 3 build, which no longer runs on
 // current Node versions. Usage:
 //
-//   node build.js build   # src/ and spec/ into lib/ (.coffee, .js, .min.js)
+//   node build.js build   # src/ and spec/ into lib/ (.coffee, .js, .min.js),
+//                         # and the browser compiler into tools/
 //   node build.js docs    # API docs into doc/ (codo)
 //   node build.js all     # build and docs
 //   node build.js watch   # build, then rebuild when src/ or spec/ change
 //
-// Uses CoffeeScript 1.x on purpose: models are compiled in the browser by
-// CoffeeScript 1.x and subclass the library's classes, which would break if
-// those were compiled to ES6 classes by CoffeeScript 2.
+// Uses CoffeeScript 2, which compiles classes to ES6 classes. Models that
+// subclass the library's classes must then be compiled with CoffeeScript 2
+// too (agentbase.org picks the compiler by library version).
 
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const coffee = require('coffee-script');
+const coffee = require('coffeescript');
 const UglifyJS = require('uglify-js');
 
 const root = __dirname;
@@ -73,8 +74,18 @@ function buildBundle(name) {
   console.log(`Built lib/${name}.coffee, .js and .min.js`);
 }
 
+// The in-browser compiler for the example models in models/ and for
+// agentbase.org, kept the same version as the one compiling the library
+function copyBrowserCompiler() {
+  const compiler = path.join(path.dirname(require.resolve('coffeescript/package.json')),
+    'lib', 'coffeescript-browser-compiler-legacy', 'coffeescript.js');
+  fs.copyFileSync(compiler, path.join(root, 'tools', 'coffee-script.js'));
+  console.log(`Copied CoffeeScript ${coffee.VERSION} browser compiler to tools/coffee-script.js`);
+}
+
 function build() {
   Object.keys(bundles).forEach(buildBundle);
+  copyBrowserCompiler();
 }
 
 function docs() {

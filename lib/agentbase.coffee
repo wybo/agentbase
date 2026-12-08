@@ -1272,6 +1272,11 @@ Array::indexOf or= (given) ->
 #
 Array::_sort = Array::sort
 
+# The built-in push. Inside the class below, Array refers to the class
+# itself (CoffeeScript names it after the last part of ABM.Array).
+#
+arrayPush = Array::push
+
 # An array, with some helper methods added in from ABM.util.array.
 #
 # It is a subclass of `Array` and is the base class for `ABM.Set`.
@@ -1297,12 +1302,19 @@ class ABM.Array extends Array
     array.__proto__ = arrayType.prototype ? arrayType.constructor.prototype
     array
 
-  # Constructs the ABM.Array.
-  #
-  # WARNING: Needs constructor or subclassing Array won't work
+  # Constructs the ABM.Array, containing the given elements. Note that,
+  # unlike Array, a single number is an element, not a length.
   #
   constructor: (options...) ->
-    return @constructor.from(options)
+    super()
+    arrayPush.apply @, options
+
+# Array methods that create a new array (map, filter, slice, splice)
+# return a plain Array, as they did before ABM.Array was a real
+# subclass. With the default they would call the constructor above with
+# a length, which it would take as an element.
+#
+Object.defineProperty ABM.Array, Symbol.species, get: -> Array
 
 # ### Extending
 
@@ -1812,19 +1824,17 @@ class ABM.Color extends ABM.Array
 
   # Constructs the ABM.Color object.
   #
-  # WARNING: Needs constructor or subclassing Array won't work
-  #
   # Accepts a name, hex string, or rgb array.
   #
   constructor: (colorIn) ->
     color = colorIn
     if !u.isArray color
-      color = @constructor.fromName(colorIn) ||
-        @constructor.fromHex(colorIn)
+      color = ABM.Color.fromName(colorIn) || ABM.Color.fromHex(colorIn)
       if !u.isArray color
         u.error "unless you're using basic colors, specify an rgb array [nr, nr, nr]"
 
-    return @constructor.from(color)
+    super()
+    Array::push.apply @, color
 
   # Return new color, c, by scaling each value of the rgb color max.
   #
@@ -2019,7 +2029,7 @@ class ABM.BreedSet extends ABM.Set
   # This sub-array feature is how breeds are managed, see class `Model`.
   #
   constructor: (agentClass, name, mainSet) ->
-    super(0) # doesn't yield empty array if already instances in the mainSet
+    super()
     @agentClass = agentClass
     @name = name
     @mainSet = mainSet
@@ -2033,9 +2043,9 @@ class ABM.BreedSet extends ABM.Set
   #
   create: ->
 
-  # Keeps a copy of push for our use.
+  # The original Array push, for use by our push below.
   #
-  _push: @::push
+  _push: Array::push
 
   # Pushes an agent to the list. Only used by agentset factory
   # methods. Adds the `id` property to all agents and increments it.
@@ -2385,7 +2395,7 @@ class ABM.Agents extends ABM.BreedSet
   # variable shared by all the Agents in this set.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
     @useSprites = false
 
   # Use sprites rather than drawing.
@@ -2687,7 +2697,7 @@ class ABM.Links extends ABM.BreedSet
   # agentClass (breed) variable shared by all the Links in this set.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
 
   # Factory: Add 1 or more links from the from agent to the to
   # agent(s) which can be a single agent or an array of agents. The
@@ -2906,7 +2916,7 @@ class ABM.Model
       @model: model
       model: model
       constructor: ->
-        super
+        super(arguments...)
     return extendedClass
 
   # ### Optimizations
@@ -3303,7 +3313,7 @@ class ABM.Patches extends ABM.BreedSet
   # Patches are created from top-left to bottom-right.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
     @monochrome = false # set to true to optimize patches all default color
     # add world items to patches
     for own key, value of @model.world

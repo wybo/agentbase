@@ -169,7 +169,7 @@ class ABM.Model
       @model: model
       model: model
       constructor: ->
-        super
+        super(arguments...)
     return extendedClass
 
   # ### Optimizations

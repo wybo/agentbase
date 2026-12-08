@@ -10,7 +10,7 @@ class ABM.Agents extends ABM.BreedSet
   # variable shared by all the Agents in this set.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
     @useSprites = false
 
   # Use sprites rather than drawing.

@@ -39,7 +39,7 @@ class ABM.Patches extends ABM.BreedSet
   # Patches are created from top-left to bottom-right.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
     @monochrome = false # set to true to optimize patches all default color
     # add world items to patches
     for own key, value of @model.world

@@ -7,7 +7,7 @@ if typeof window == 'undefined'
 t = ABM.test
 u = ABM.util
 
-describe "Set", ->
+describe "BreedSet", ->
   describe "constructor", ->
     it "Creates the set", ->
       set = new ABM.BreedSet(ABM.Agent, "agents")

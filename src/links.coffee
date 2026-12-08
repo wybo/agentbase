@@ -9,7 +9,7 @@ class ABM.Links extends ABM.BreedSet
   # agentClass (breed) variable shared by all the Links in this set.
   #
   constructor: -> # agentClass, name, mainSet
-    super # call super with all the args I was called with
+    super(arguments...) # call super with all the args I was called with
 
   # Factory: Add 1 or more links from the from agent to the to
   # agent(s) which can be a single agent or an array of agents. The

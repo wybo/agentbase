@@ -36,10 +36,10 @@
   },
   "devDependencies": {
     "codo": "2.1.0",
-    "coffee-script": "1.10.0",
+    "coffeescript": "2.7.1",
     "http-server": "~0.6.1",
+    "jasmine": "7.0.0",
     "jasmine-core": "2.4.1",
-    "jasmine-node": "1.14.5",
     "shelljs": "^0.2.6",
     "uglify-js": "^3.19.3"
   },

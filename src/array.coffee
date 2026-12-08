@@ -18,6 +18,11 @@ Array::indexOf or= (given) ->
 #
 Array::_sort = Array::sort
 
+# The built-in push. Inside the class below, Array refers to the class
+# itself (CoffeeScript names it after the last part of ABM.Array).
+#
+arrayPush = Array::push
+
 # An array, with some helper methods added in from ABM.util.array.
 #
 # It is a subclass of `Array` and is the base class for `ABM.Set`.
@@ -43,12 +48,19 @@ class ABM.Array extends Array
     array.__proto__ = arrayType.prototype ? arrayType.constructor.prototype
     array
 
-  # Constructs the ABM.Array.
-  #
-  # WARNING: Needs constructor or subclassing Array won't work
+  # Constructs the ABM.Array, containing the given elements. Note that,
+  # unlike Array, a single number is an element, not a length.
   #
   constructor: (options...) ->
-    return @constructor.from(options)
+    super()
+    arrayPush.apply @, options
+
+# Array methods that create a new array (map, filter, slice, splice)
+# return a plain Array, as they did before ABM.Array was a real
+# subclass. With the default they would call the constructor above with
+# a length, which it would take as an element.
+#
+Object.defineProperty ABM.Array, Symbol.species, get: -> Array
 
 # ### Extending
 

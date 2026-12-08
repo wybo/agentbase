@@ -81,7 +81,7 @@ describe "Patches", ->
       expect(rectangle[17].position).toEqual x: -2, y: -2
       expect(rectangle[23].position).toEqual x: -1, y: -1
 
-    it "returns the rectangle if it goes over the edge when it is a torus", ->
+    it "returns the rectangle without doubles if it is larger than the torus", ->
       model = t.setupModel(mapSize: 4, isTorus: true)
 
       patch = model.patches.patch x: 2, y: 2

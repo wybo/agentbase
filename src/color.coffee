@@ -185,19 +185,17 @@ class ABM.Color extends ABM.Array
 
   # Constructs the ABM.Color object.
   #
-  # WARNING: Needs constructor or subclassing Array won't work
-  #
   # Accepts a name, hex string, or rgb array.
   #
   constructor: (colorIn) ->
     color = colorIn
     if !u.isArray color
-      color = @constructor.fromName(colorIn) ||
-        @constructor.fromHex(colorIn)
+      color = ABM.Color.fromName(colorIn) || ABM.Color.fromHex(colorIn)
       if !u.isArray color
         u.error "unless you're using basic colors, specify an rgb array [nr, nr, nr]"
 
-    return @constructor.from(color)
+    super()
+    Array::push.apply @, color
 
   # Return new color, c, by scaling each value of the rgb color max.
   #

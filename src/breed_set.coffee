@@ -30,7 +30,7 @@ class ABM.BreedSet extends ABM.Set
   # This sub-array feature is how breeds are managed, see class `Model`.
   #
   constructor: (agentClass, name, mainSet) ->
-    super(0) # doesn't yield empty array if already instances in the mainSet
+    super()
     @agentClass = agentClass
     @name = name
     @mainSet = mainSet
@@ -44,9 +44,9 @@ class ABM.BreedSet extends ABM.Set
   #
   create: ->
 
-  # Keeps a copy of push for our use.
+  # The original Array push, for use by our push below.
   #
-  _push: @::push
+  _push: Array::push
 
   # Pushes an agent to the list. Only used by agentset factory
   # methods. Adds the `id` property to all agents and increments it.
