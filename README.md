@@ -105,22 +105,21 @@ and build with.
 
     npm run watch
 
-Tasks are all run via npm run <task>` and they are:
+Tasks are all run via `npm run <task>` and they are:
 
     watch       # Watch for source file updates, invoke build
-    build       # compile and minify src/ and extras/ to lib/
-    doc         # use codo on sources to create docs/
+    build       # compile and minify src/ and spec/ to lib/
+    doc         # use codo on sources to create doc/
     all         # Compile coffee, minify js, create docs
+    test        # run the unit tests
 
-Behind the scenes npm invokes [gulp](http://gulpjs.com/), whose tasks are defined in Gulpfile.coffee. The command "npm run all" is equivalent to "gulp all". All "npm run" commands are defined in package.json.
-
-If you get reports about missing dependencies, you may have to upgrade node or npm. To do this, type: sudo npm install -g n; sudo n stable; then check that node is updated with node -v
+Behind the scenes npm runs build.js (a plain Node script, needs Node 18 or newer). The command "npm run all" is equivalent to "node build.js all". All "npm run" commands are defined in package.json.
 
 #### Contribute
 
-If you would like to contribute, please make sure all the unit tests ("cake test") and sample models work as expected before you create a pull-request. If you add new functionality, add matching tests as well.
+If you would like to contribute, please make sure all the unit tests ("npm test") and sample models work as expected before you create a pull-request. If you add new functionality, add matching tests as well.
 
-In addition, make sure the docs build correctly. They can be built with `npm run codo`. Use your browser on doc/ to test.
+In addition, make sure the docs build correctly. They can be built with `npm run doc`. Use your browser on doc/ to test.
 
 Finally, be sure to follow the [STYLEGUIDE.txt](http://lib.agentbase.org/STYLEGUIDE.txt) for code you'd like to see included.
 
