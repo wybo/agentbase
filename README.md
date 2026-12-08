@@ -111,9 +111,11 @@ Tasks are all run via `npm run <task>` and they are:
     build       # compile and minify src/ and spec/ to lib/
     doc         # use codo on sources to create doc/
     all         # Compile coffee, minify js, create docs
-    test        # run the unit tests
+    test        # run the unit tests (Jasmine); ./test array runs one file
 
 Behind the scenes npm runs build.js (a plain Node script, needs Node 18 or newer). The command "npm run all" is equivalent to "node build.js all". All "npm run" commands are defined in package.json.
+
+The library is compiled with CoffeeScript 2, which turns classes into ES6 classes. Models that subclass library classes (most do, via `class MyModel extends ABM.Model`) must be compiled with CoffeeScript 2 as well, as with the coffee-script.js in tools/. Library versions up to a28122c (December 2026) used CoffeeScript 1.
 
 #### Contribute
 
@@ -141,7 +143,7 @@ See [github](https://guides.github.com/activities/contributing-to-open-source/) 
 
 #### Files
 
-    Gulpfile.coffee   # Gulp file for build, docs etc.
+    build.js          # Build script for lib/, docs etc.
     LICENSE           # GPLv3 License
     README.md         # This file
     STYLEGUIDE.txt    # Suggestions for coding-style 
@@ -150,7 +152,8 @@ See [github](https://guides.github.com/activities/contributing-to-open-source/) 
     lib/              # All .js/min.js files
     models/           # Sample models
     src/              # Component .coffee files for agentscript.coffee
-    tools/            # coffee-script.js and others
+    spec/             # Unit tests
+    tools/            # coffee-script.js (the in-browser compiler)
 
 Inside src/ the most important files are:
 
