@@ -612,13 +612,15 @@ describe "Array", ->
       u.randomSeed(2)
       array = new ABM.Array 1, 2, 2, 3, 4, 5, 6, 6, 5
         .sample(size: 5, condition: (number) -> number > 1)
-      expect(array).toEqual new ABM.Array 2, 4, 3, 5, 6
+      expect(array.length).toEqual 5
+      expect(array.clone().sort()).toEqual new ABM.Array 2, 3, 4, 5, 6
 
     it "returns a sample even if there are too few elements", ->
       u.randomSeed(2)
       array = new ABM.Array 1, 2, 2, 3, 4, 5, 6, 6, 5
         .sample(size: 10, condition: (number) -> number > 1)
-      expect(array).toEqual new ABM.Array 2, 4, 3, 5, 6
+      expect(array.length).toEqual 5
+      expect(array.clone().sort()).toEqual new ABM.Array 2, 3, 4, 5, 6
 
   describe "contains", ->
     it "returns true if it contains the element", ->
@@ -642,8 +644,15 @@ describe "Array", ->
   describe "shuffle", ->
     it "shuffles the array", ->
       u.randomSeed(2)
-      expect(new ABM.Array(1, 2, 3)
-        .shuffle()).toEqual new ABM.Array 1, 3, 2
+      shuffled = new ABM.Array(1, 2, 3, 4, 5, 6, 7, 8, 9).shuffle()
+      expect(shuffled).not.toEqual new ABM.Array 1, 2, 3, 4, 5, 6, 7, 8, 9
+      expect(shuffled.clone().sort()).toEqual new ABM.Array 1, 2, 3, 4, 5, 6, 7, 8, 9
+
+    it "shuffles the same way for the same random seed", ->
+      u.randomSeed(2)
+      first = new ABM.Array(1, 2, 3, 4, 5).shuffle()
+      u.randomSeed(2)
+      expect(new ABM.Array(1, 2, 3, 4, 5).shuffle()).toEqual first
 
     it "after shuffle, returns the same array", ->
       u.randomSeed(2)
@@ -673,6 +682,10 @@ describe "Array", ->
       expect(new ABM.Array(7, 3, 2).median()).toEqual 3
       expect(new ABM.Array(7, 3, 2, 4).median()).toEqual 3.5
 
+    it "returns the median of numbers of different lengths", ->
+      expect(new ABM.Array(10, 9, 2).median()).toEqual 9
+      expect(new ABM.Array(100, 20, 3, 4).median()).toEqual 12
+
   describe "histogram", ->
     it "returns the histogram", ->
       expect(new ABM.Array(0, 2, 6, 8, 2)
@@ -687,7 +700,7 @@ describe "Array", ->
     it "sorts the array with function", ->
       array = new ABM.Array 2.4, 8, 2
       array.sort((objectA, objectB) ->
-        Math.floor(objectA) > Math.floor(objectB))
+        Math.floor(objectA) - Math.floor(objectB))
       expect(array).toEqual new ABM.Array 2.4, 2, 8
 
     it "sorts an array of hashes", ->

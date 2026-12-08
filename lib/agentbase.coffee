@@ -939,10 +939,18 @@ ABM.util.array =
 
     return array
 
-  # Randomize the elements of this array.
+  # Randomize the elements of this array, in place.
+  #
+  # Uses the Fisher-Yates shuffle, which makes every order equally
+  # likely (sorting with a random comparison function does not, and its
+  # result depends on the browser's sort algorithm).
   #
   shuffle: (array) ->
-    array.sort -> 0.5 - Math.random()
+    i = array.length
+    while i > 1
+      j = u.randomInt i
+      i -= 1
+      [array[i], array[j]] = [array[j], array[i]]
 
     return array
 
@@ -1023,7 +1031,7 @@ ABM.util.array =
 
     middle = (array.length - 1) / 2
 
-    @sort array
+    @sort array, (a, b) -> a - b # numerically, not as text
 
     return (array[Math.floor(middle)] + array[Math.ceil(middle)]) / 2
 
@@ -1066,11 +1074,15 @@ ABM.util.array =
   #     sortBy array, "i"
   #     # array now is [{i: -1}, {i: 1}, {i: 2}, {i: 2}, {i:5}]
   #
-  sort: (array, call = null) ->
+  sort: (array, call) ->
     if u.isString call # use item[f] if f is string
       call = u.propertySortFunction call
 
-    array._sort call
+    # Array sort throws a TypeError when given null, so leave it out
+    if call?
+      array._sort call
+    else
+      array._sort()
 
     return array
 
